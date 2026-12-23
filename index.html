@@ -1,11 +1,31 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Lead Management System</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Lead Manager</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Lead Management System</h1>
+<nav class="sidebar">
+<div class="brand">Lead Manager</div>
+<a href="index.html">Dashboard</a>
+<a href="leads.html">Leads</a>
+<a href="kanban.html">Kanban Board</a>
+<a href="followups.html">Follow-ups</a>
+<a href="reports.html">Reports</a>
+<p class="user">Nivetha - Admin</p>
+</nav>
+<main class="main">
+<h2>Dashboard</h2>
+<div class="cards">
+<div class="card">Total Leads<b id="totalLeads">0</b></div>
+<div class="card">New Leads<b id="newLeads">0</b></div>
+<div class="card">Contacted<b id="contactedLeads">0</b></div>
+<div class="card">Converted<b id="convertedLeads">0</b></div>
+</div>
+<div class="box"><h3>Recent Leads</h3><div id="recentLeads"></div></div>
+</main>
 <script src="script.js"></script>
 </body>
 </html>
