@@ -1,0 +1,23 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f6fb;color:#222;padding:20px}
+h1{text-align:center;margin-bottom:20px;color:#1a237e}
+h2{margin:20px 0 10px;color:#283593}
+.container{max-width:1100px;margin:auto}
+.stats{display:flex;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.stat-card,.card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.1);flex:1;min-width:150px;text-align:center}
+.stat-card h3{font-size:28px;color:#3949ab}
+form{background:#fff;padding:20px;border-radius:12px;display:flex;gap:10px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+input,select,textarea{padding:10px;border:1px solid #ccc;border-radius:8px;flex:1;min-width:150px}
+button{background:#3949ab;color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer}
+button:hover{background:#1a237e}
+.kanban{display:flex;gap:15px;overflow-x:auto;padding-bottom:10px}
+.column{background:#e8eaf6;min-width:220px;flex:1;border-radius:12px;padding:15px}
+.column h3{text-align:center;margin-bottom:15px}
+.lead-card{background:#fff;padding:12px;border-radius:10px;margin-bottom:10px;box-shadow:0 1px 5px rgba(0,0,0,.1)}
+.lead-card h4{margin-bottom:5px}
+.lead-card p{font-size:13px;color:#555}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:12px;background:#c5cae9;margin-top:5px}
+.new{background:#bbdefb}.contacted{background:#fff9c4}.qualified{background:#ffe0b2}.converted{background:#c8e6c9}.lost{background:#ffcdd2}
+table{width:100%;background:#fff;border-collapse:collapse;border-radius:12px;overflow:hidden}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #eee}
+th{background:#3949ab;color:#fff}
