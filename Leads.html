@@ -2,33 +2,123 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leads - LeadFlow</title>
-<link rel="stylesheet" href="style.css">
 <style>
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;display:flex;background:#f4f6fb}
+.sidebar{width:200px;min-height:100vh;background:#111827;color:#fff;padding:20px}
+.sidebar a{color:#fff;text-decoration:none;display:block;padding:10px;margin:5px 0;border-radius:8px}
+.sidebar a.active{background:#2563eb}
+.main{flex:1;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+button{background:#2563eb;color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}
+input,select{padding:10px;border:1px solid #ccc;border-radius:8px;width:100%}
+form{background:#fff;padding:16px;border-radius:12px;margin:16px 0;display:none}
+form input,form select{margin:6px 0}
+table{width:100%;background:#fff;border-collapse:collapse;border-radius:12px;overflow:hidden}
 th,td{padding:12px;text-align:left;border-bottom:1px solid #eee}
-th{background:#f1f5f9}
+.edit{background:#f59e0b}
+.del{background:#ef4444}
+.badge{background:#dbeafe;padding:4px 8px;border-radius:20px;font-size:12px}
+@media(max-width:700px){.sidebar{display:none}th,td{font-size:13px;padding:8px}}
 </style>
 </head>
 <body>
 <div class="sidebar">
 <h2>LeadFlow</h2>
 <a href="index.html">Dashboard</a>
-<a href="Leads.html">Leads</a>
+<a href="Leads.html" class="active">Leads</a>
 <a href="Kanban.html">Kanban Board</a>
 <a href="followups.html">Follow-ups</a>
 <a href="reports.html">Reports</a>
 </div>
+
 <div class="main">
+<div class="top">
 <h1>Leads</h1>
-<p>All leads from your dashboard</p>
-<table>
-<tr><th>Name</th><th>Company</th><th>Phone</th><th>Status</th></tr>
-<tr><td>Rahul Sharma</td><td>ABC Traders</td><td>98765 43210</td><td>New</td></tr>
-<tr><td>Priya Nair</td><td>XYZ Retail</td><td>87654 32109</td><td>Contacted</td></tr>
-<tr><td>Arun Kumar</td><td>Kumar Foods</td><td>76543 21098</td><td>New</td></tr>
-<tr><td>Divya Sri</td><td>Sri Jewels</td><td>65432 10987</td><td>Interested</td></tr>
-</table>
+<button onclick="openForm()">+ Add Lead</button>
 </div>
+
+<input id="search" placeholder="Search by name or phone..." oninput="render()" style="margin:12px 0">
+
+<form id="leadForm" onsubmit="saveLead(event)">
+<h3 id="formTitle">Add Lead</h3>
+<input id="name" placeholder="Name" required>
+<input id="phone" placeholder="Phone" required>
+<select id="source"><option>Instagram</option><option>WhatsApp</option><option>Website</option><option>Referral</option><option>Walk-in</option></select>
+<select id="status"><option>New</option><option>Contacted</option><option>Interested</option><option>Converted</option><option>Lost</option></select>
+<input id="notes" placeholder="Notes (optional)">
+<button type="submit">Save Lead</button>
+<button type="button" onclick="closeForm()" style="background:#6b7280">Cancel</button>
+</form>
+
+<table>
+<tr><th>Name</th><th>Phone</th><th>Source</th><th>Status</th><th>Action</th></tr>
+<tbody id="tbody"></tbody>
+</table>
+<p id="empty" style="color:#666"></p>
+</div>
+
+<script>
+let leads = JSON.parse(localStorage.getItem('leads') || 'null');
+if(!leads){
+  leads = [
+    {name:'Rahul Kumar', phone:'9876543210', source:'Instagram', status:'New', notes:''},
+    {name:'Priya Sharma', phone:'9123456780', source:'Website', status:'Interested', notes:''}
+  ];
+  localStorage.setItem('leads', JSON.stringify(leads));
+}
+let editIndex = -1;
+function saveData(){ localStorage.setItem('leads', JSON.stringify(leads)); }
+function render(){
+  let q = document.getElementById('search').value.toLowerCase();
+  let filtered = leads.filter(l => l.name.toLowerCase().includes(q) || l.phone.includes(q));
+  let tb = document.getElementById('tbody');
+  tb.innerHTML = '';
+  document.getElementById('empty').innerText = filtered.length ? '' : 'No leads found. Add pannunga!';
+  filtered.forEach((l)=>{
+    let i = leads.indexOf(l);
+    tb.innerHTML += `<tr><td>${l.name}</td><td>${l.phone}</td><td>${l.source}</td><td><span class="badge">${l.status}</span></td><td><button class="edit" onclick="editLead(${i})">Edit</button> <button class="del" onclick="deleteLead(${i})">Delete</button></td></tr>`;
+  });
+}
+function openForm(){
+  editIndex = -1;
+  document.getElementById('formTitle').innerText = 'Add Lead';
+  document.getElementById('leadForm').reset();
+  document.getElementById('leadForm').style.display = 'block';
+}
+function closeForm(){ document.getElementById('leadForm').style.display = 'none'; }
+function saveLead(e){
+  e.preventDefault();
+  let data = {
+    name: document.getElementById('name').value,
+    phone: document.getElementById('phone').value,
+    source: document.getElementById('source').value,
+    status: document.getElementById('status').value,
+    notes: document.getElementById('notes').value
+  };
+  if(editIndex === -1){ leads.push(data); } else { leads[editIndex] = data; }
+  saveData(); closeForm(); render();
+}
+function editLead(i){
+  editIndex = i;
+  let l = leads[i];
+  document.getElementById('name').value = l.name;
+  document.getElementById('phone').value = l.phone;
+  document.getElementById('source').value = l.source;
+  document.getElementById('status').value = l.status;
+  document.getElementById('notes').value = l.notes || '';
+  document.getElementById('formTitle').innerText = 'Edit Lead';
+  document.getElementById('leadForm').style.display = 'block';
+  window.scrollTo(0,0);
+}
+function deleteLead(i){
+  if(confirm('Delete this lead?')){
+    leads.splice(i,1); saveData(); render();
+  }
+}
+render();
+</script>
 </body>
 </html>
