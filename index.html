@@ -3,29 +3,72 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard - Lead Manager</title>
-<link rel="stylesheet" href="style.css">
+<title>Dashboard - LeadFlow</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;display:flex;background:#f4f6fb;color:#111}
+.sidebar{width:200px;min-height:100vh;background:#111827;color:#fff;padding:20px}
+.sidebar a{color:#fff;text-decoration:none;display:block;padding:10px;margin:5px 0;border-radius:8px}
+.sidebar a.active{background:#2563eb}
+.main{flex:1;padding:20px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.card{background:#fff;padding:18px;border-radius:14px}
+.card h2{margin:6px 0;font-size:28px}
+.card p{color:#666;margin:0}
+.box{background:#fff;padding:16px;border-radius:14px;margin-top:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #eee}
+.badge{background:#dbeafe;padding:4px 8px;border-radius:20px;font-size:12px}
+@media(max-width:700px){.sidebar{display:none}.cards{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
-<nav class="sidebar">
-<div class="brand">Lead Manager</div>
-<a href="index.html">Dashboard</a>
+<div class="sidebar">
+<h2>LeadFlow</h2>
+<a href="index.html" class="active">Dashboard</a>
 <a href="Leads.html">Leads</a>
 <a href="Kanban.html">Kanban Board</a>
 <a href="followups.html">Follow-ups</a>
 <a href="reports.html">Reports</a>
-<p class="user">Nivetha - Admin</p>
-</nav>
-<main class="main">
-<h2>Dashboard</h2>
-<div class="cards">
-<div class="card">Total Leads<b id="totalLeads">0</b></div>
-<div class="card">New Leads<b id="newLeads">0</b></div>
-<div class="card">Contacted<b id="contactedLeads">0</b></div>
-<div class="card">Converted<b id="convertedLeads">0</b></div>
 </div>
-<div class="box"><h3>Recent Leads</h3><div id="recentLeads"></div></div>
-</main>
-<script src="script.js"></script>
+
+<div class="main">
+<h1>Dashboard</h1>
+<p style="color:#666">Welcome back! Here is what's happening today.</p>
+
+<div class="cards">
+<div class="card"><p>Total Leads</p><h2 id="total">0</h2></div>
+<div class="card"><p>New Leads</p><h2 id="newCount">0</h2></div>
+<div class="card"><p>Contacted</p><h2 id="contacted">0</h2></div>
+<div class="card"><p>Converted</p><h2 id="converted">0</h2></div>
+</div>
+
+<div class="box">
+<h3>Recent Leads</h3>
+<table>
+<tr><th>Name</th><th>Phone</th><th>Status</th></tr>
+<tbody id="recent"></tbody>
+</table>
+<p id="empty" style="color:#666"></p>
+</div>
+</div>
+
+<script>
+let leads = JSON.parse(localStorage.getItem('leads') || '[]');
+document.getElementById('total').innerText = leads.length;
+document.getElementById('newCount').innerText = leads.filter(l=>l.status==='New').length;
+document.getElementById('contacted').innerText = leads.filter(l=>l.status==='Contacted').length;
+document.getElementById('converted').innerText = leads.filter(l=>l.status==='Converted' || l.status==='Won').length;
+
+let tb = document.getElementById('recent');
+tb.innerHTML = '';
+if(leads.length===0){
+  document.getElementById('empty').innerText = 'No leads yet. Leads page la add pannunga!';
+} else {
+  leads.slice(-5).reverse().forEach(l=>{
+    tb.innerHTML += `<tr><td>${l.name}</td><td>${l.phone}</td><td><span class="badge">${l.status}</span></td></tr>`;
+  });
+}
+</script>
 </body>
 </html>
